@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ApiSiteStore</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header class="header-bar">
+    <a class="brand" asp-controller="Home" asp-action="Index">ApiSiteStore</a>
+    <form asp-controller="Home" asp-action="Index" method="get" class="search-box">
+        <input type="text" name="q" value="@ViewBag.Query" placeholder="جستجوی کالا" />
+        <button type="submit">جستجو</button>
+    </form>
+    <nav>
+        @if (Context.Session.GetString("token") is not null)
+        {
+            <a asp-controller="Profile" asp-action="Index">پروفایل</a>
+            <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline">
+                <button type="submit" class="btn btn-link nav-link">خروج</button>
+            </form>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login">ورود</a>
+            <a asp-controller="Account" asp-action="Register">ثبت‌نام</a>
+        }
+    </nav>
+</header>
+
+<div class="container py-4">
+    @RenderBody()
+</div>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

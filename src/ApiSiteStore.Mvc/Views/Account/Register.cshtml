@@ -1,0 +1,28 @@
+@model ApiSiteStore.Mvc.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "ثبت‌نام";
+}
+
+<h2>ثبت‌نام</h2>
+<form method="post" class="auth-form">
+    <div>
+        <label asp-for="FullName"></label>
+        <input asp-for="FullName" />
+        <span asp-validation-for="FullName"></span>
+    </div>
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+    </div>
+    <div>
+        <label asp-for="Password"></label>
+        <input asp-for="Password" />
+        <span asp-validation-for="Password"></span>
+    </div>
+    <button type="submit">ثبت‌نام</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

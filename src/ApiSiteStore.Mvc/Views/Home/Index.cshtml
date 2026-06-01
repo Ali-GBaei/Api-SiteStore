@@ -1,0 +1,21 @@
+@model IReadOnlyCollection<ApiSiteStore.Mvc.Models.ProductViewModel>
+@{
+    ViewData["Title"] = "فروشگاه";
+}
+
+<section class="hero">
+    <h1>فروشگاه آنلاین</h1>
+    <p>ظاهر الهام‌گرفته از Digikala با معماری API محور</p>
+</section>
+
+<div class="products-grid">
+    @foreach (var product in Model)
+    {
+        <article class="card">
+            <img src="@product.ImageUrl" alt="@product.Name" onerror="this.src='https://placehold.co/320x220?text=Product'" />
+            <h3>@product.Name</h3>
+            <p>@product.Description</p>
+            <strong>@product.Price.ToString("N0") تومان</strong>
+        </article>
+    }
+</div>
