@@ -1,0 +1,11 @@
+@model ApiSiteStore.Mvc.Models.ProfileViewModel
+@{
+    ViewData["Title"] = "پروفایل";
+}
+
+<h2>پروفایل کاربر</h2>
+<div class="profile-card">
+    <p><strong>نام:</strong> @Model.FullName</p>
+    <p><strong>ایمیل:</strong> @Model.Email</p>
+    <p><strong>تاریخ عضویت:</strong> @Model.CreatedAtUtc.ToLocalTime().ToString("yyyy/MM/dd HH:mm")</p>
+</div>

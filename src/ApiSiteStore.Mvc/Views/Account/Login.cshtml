@@ -1,0 +1,23 @@
+@model ApiSiteStore.Mvc.Models.LoginViewModel
+@{
+    ViewData["Title"] = "ورود";
+}
+
+<h2>ورود</h2>
+<form method="post" class="auth-form">
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+    </div>
+    <div>
+        <label asp-for="Password"></label>
+        <input asp-for="Password" />
+        <span asp-validation-for="Password"></span>
+    </div>
+    <button type="submit">ورود</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
